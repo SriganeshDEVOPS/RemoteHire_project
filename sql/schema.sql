@@ -1,0 +1,29 @@
+CREATE DATABASE IF NOT EXISTS remotehire;
+USE remotehire;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  full_name VARCHAR(255) NOT NULL,
+  role VARCHAR(50)
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255),
+  description TEXT,
+  location VARCHAR(255),
+  skills VARCHAR(1000),
+  posted_by VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  job_id BIGINT,
+  candidate_email VARCHAR(255),
+  cover_letter TEXT,
+  resume_url VARCHAR(1000),
+  status VARCHAR(50),
+  CONSTRAINT fk_job FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE SET NULL
+);
